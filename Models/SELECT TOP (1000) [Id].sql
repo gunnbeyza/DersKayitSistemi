@@ -1,0 +1,5 @@
+SELECT TOP (1000) [Id]
+      ,[AdSoyad]
+      ,[Bolum]
+      ,[KayitTarihi]
+  FROM [OkulDB].[dbo].[Ogrenciler]

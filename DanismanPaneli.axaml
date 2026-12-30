@@ -1,0 +1,126 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DersKayitSistemi.DanismanPaneli"
+        Title="Danışman Paneli"
+        Width="1180" Height="760">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="18">
+    <!-- Üst Başlık ve Sayfa Geçiş Butonları -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button x:Name="AnaPanelBtn" Content="Panel" Padding="14,7" CornerRadius="6" Click="AnaPanelBtn_Click"/>
+        <Button x:Name="OgrenciEkleSayfaBtn" Content="Öğrenci Ekle" Padding="14,7" CornerRadius="6" Click="OgrenciEkleSayfaBtn_Click"/>
+        <Button x:Name="YeniDersEkleSayfaBtn" Content="Yeni Ders Ekle" Padding="14,7" CornerRadius="6" Click="YeniDersEkleSayfaBtn_Click"/>
+        <Button Content="Çıkış Yap" Padding="14,7" CornerRadius="6" Click="CikisYapBtn_Click"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock x:Name="DanismanBaslikText" FontSize="20" FontWeight="Bold"/>
+        <TextBlock x:Name="DanismanAltBilgiText" Foreground="#4B5563"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Orta Alan: 3 Ayrı Sayfa -->
+    <Grid Grid.Row="1">
+      <!-- Sayfa 1: Ana Danışman Paneli -->
+      <Grid x:Name="AnaPanelGrid" ColumnDefinitions="260,12,*,12,290">
+        <!-- Sol: Öğrenci Listesi -->
+        <Border Grid.Column="0" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="10">
+          <Grid RowDefinitions="Auto,8,*">
+            <TextBlock Grid.Row="0" Text="Öğrenciler" FontWeight="Bold"/>
+            <ScrollViewer Grid.Row="2">
+              <StackPanel x:Name="OgrenciListesiPanel" Spacing="4"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+
+        <!-- Orta: Talepler ve Seçili Öğrencinin Dersleri -->
+        <Grid Grid.Column="2" RowDefinitions="*,10,220">
+          <Border Grid.Row="0" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="10">
+            <Grid RowDefinitions="Auto,8,*">
+              <DockPanel Grid.Row="0">
+                <TextBlock Text="Ders Talepleri" FontWeight="Bold" VerticalAlignment="Center"/>
+                <ComboBox x:Name="DurumFiltreCombo" DockPanel.Dock="Right" SelectionChanged="DurumFiltreCombo_SelectionChanged">
+                  <ComboBoxItem Content="Tümü"/>
+                  <ComboBoxItem Content="Onay Bekliyor"/>
+                  <ComboBoxItem Content="Onaylandı"/>
+                  <ComboBoxItem Content="Reddedildi"/>
+                </ComboBox>
+              </DockPanel>
+              <ScrollViewer Grid.Row="2">
+                <StackPanel x:Name="TaleplerListesiPanel" Spacing="6"/>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+
+          <Border Grid.Row="2" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="10">
+            <Grid RowDefinitions="Auto,6,*">
+              <TextBlock x:Name="SeciliOgrenciBaslikText" Grid.Row="0" FontWeight="Bold"/>
+              <ScrollViewer Grid.Row="2">
+                <StackPanel x:Name="SeciliOgrenciDersPanel" Spacing="4"/>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <!-- Sağ: Kontenjanlar -->
+        <Border Grid.Column="4" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="10">
+          <Grid RowDefinitions="Auto,8,*">
+            <TextBlock Grid.Row="0" Text="Kontenjan Yönetimi" FontWeight="Bold"/>
+            <ScrollViewer Grid.Row="2">
+              <StackPanel x:Name="KontenjanListesiPanel" Spacing="4"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- Sayfa 2: Öğrenci Ekle -->
+      <Border x:Name="OgrenciEkleSayfasi" IsVisible="False"
+              BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="24">
+        <Grid ColumnDefinitions="*,420,*" RowDefinitions="*,Auto,*">
+          <StackPanel Grid.Column="1" Grid.Row="1" Spacing="10">
+            <TextBlock Text="Yeni Öğrenci Ekle" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="Öğrenci kaydı oluşturduktan sonra en alttaki Kaydet butonu ile değişiklikleri senkronize edebilirsiniz."
+                       Foreground="#4B5563" TextWrapping="Wrap"/>
+            <TextBox x:Name="YeniOgrenciAdBox" Watermark="Ad Soyad"/>
+            <TextBox x:Name="YeniOgrenciTcBox" Watermark="TC / Öğrenci No"/>
+            <TextBox x:Name="YeniOgrenciKullaniciBox" Watermark="Kullanıcı Adı"/>
+            <TextBox x:Name="YeniOgrenciSifreBox" Watermark="Şifre" PasswordChar="•"/>
+            <Button Content="Öğrenci Ekle" HorizontalAlignment="Stretch" Padding="12,9"
+                    Background="#059669" Foreground="White" FontWeight="SemiBold"
+                    Click="OgrenciEkleBtn_Click"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Sayfa 3: Yeni Ders Ekle -->
+      <Border x:Name="YeniDersEkleSayfasi" IsVisible="False"
+              BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="24">
+        <Grid ColumnDefinitions="*,460,*" RowDefinitions="*,Auto,*">
+          <StackPanel Grid.Column="1" Grid.Row="1" Spacing="10">
+            <TextBlock Text="Yeni Ders Ekle" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="Ders bilgilerini girip ekledikten sonra en alttaki Kaydet butonu ile değişiklikleri doğrulayabilirsiniz."
+                       Foreground="#4B5563" TextWrapping="Wrap"/>
+            <TextBox x:Name="YeniDersKodBox" Watermark="Ders Kodu (YBS301)"/>
+            <TextBox x:Name="YeniDersAdBox" Watermark="Ders Adı"/>
+            <TextBox x:Name="YeniDersKrediBox" Watermark="Kredi"/>
+            <TextBox x:Name="YeniDersGunBox" Watermark="Gün (Pazartesi)"/>
+            <TextBox x:Name="YeniDersSaatBox" Watermark="Saat (09:00 - 11:00)"/>
+            <TextBox x:Name="YeniDersOnKosulBox" Watermark="Ön Koşul (opsiyonel)"/>
+            <TextBox x:Name="YeniDersHocaBox" Watermark="Hoca Adı"/>
+            <TextBox x:Name="YeniDersKontenjanBox" Watermark="Kontenjan"/>
+            <Button Content="Ders Ekle" HorizontalAlignment="Stretch" Padding="12,9"
+                    Background="#059669" Foreground="White" FontWeight="SemiBold"
+                    Click="DersEkleBtn_Click"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- Alt Ortak Alan: Durum Mesajı ve Kaydet Butonu -->
+    <DockPanel Grid.Row="2" Margin="0,12,0,0">
+      <Button Content="Kaydet" DockPanel.Dock="Right" Padding="26,9"
+              Background="#1D4ED8" Foreground="White" FontWeight="SemiBold" CornerRadius="6"
+              Click="TumDegisiklikleriKaydetBtn_Click"/>
+      <TextBlock x:Name="DanismanDurumText" VerticalAlignment="Center" TextWrapping="Wrap"/>
+    </DockPanel>
+  </Grid>
+</Window>

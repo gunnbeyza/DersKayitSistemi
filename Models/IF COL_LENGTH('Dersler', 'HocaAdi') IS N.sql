@@ -1,0 +1,4 @@
+IF COL_LENGTH('Dersler', 'HocaAdi') IS NULL
+    ALTER TABLE Dersler ADD HocaAdi NVARCHAR(150) NOT NULL DEFAULT '';
+IF COL_LENGTH('Dersler', 'Konular') IS NULL
+    ALTER TABLE Dersler ADD Konular NVARCHAR(MAX) NOT NULL DEFAULT '';

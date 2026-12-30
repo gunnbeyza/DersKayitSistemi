@@ -1,0 +1,204 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DersKayitSistemi.MainWindow"
+        Title="Ders Kayıt ve Danışman Onay Sistemi"
+        Width="980" Height="600"
+        MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F4F6">
+
+  <Grid RowDefinitions="Auto,*" Margin="24">
+
+    <!-- Üst Başlık ve Sağ Üst Yuvarlak Logo -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+      <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+        <TextBlock Text="Ders Kayıt ve Danışman Onay Sistemi"
+                   FontSize="24" FontWeight="Bold" Foreground="#111827"/>
+        <TextBlock Text="Nesne Tabanlı Programlama — Öğrenci ve Danışman Giriş Ekranı"
+                   FontSize="13" Foreground="#6B7280"/>
+      </StackPanel>
+
+      <Border Grid.Column="1"
+              Width="76"
+              Height="76"
+              CornerRadius="38"
+              ClipToBounds="True"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Right"
+              Background="White"
+              BorderBrush="#E5E7EB"
+              BorderThickness="1"
+              Margin="16,0,0,0">
+        <Image Source="avares://DersKayitSistemi/Assets/logo.png"
+               Width="72"
+               Height="72"
+               Stretch="UniformToFill"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+      </Border>
+    </Grid>
+
+    <!-- Ana İki Sütunlu Alan -->
+    <Grid Grid.Row="1" ColumnDefinitions="*,20,*">
+
+      <!-- SOL TARAF: ÖĞRENCİ GİRİŞİ / KAYIT OL -->
+      <Border Grid.Column="0"
+              Background="White"
+              CornerRadius="12"
+              Padding="24"
+              BorderBrush="#E5E7EB"
+              BorderThickness="1">
+        <Panel>
+
+          <!-- 1) ÖĞRENCİ GİRİŞ PANELİ -->
+<StackPanel x:Name="OgrenciGirisPanel" Spacing="12" VerticalAlignment="Top" Margin="0,12,0,0">            <TextBlock Text="Öğrenci Girişi"
+                       FontSize="20" FontWeight="Bold" Foreground="#1D4ED8"/>
+            <TextBlock Text="Ders seçimi, müfredat ve ders programı için giriş yapın."
+                       FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Kullanıcı Adı" FontWeight="SemiBold" Foreground="#374151" Margin="0,6,0,0"/>
+            <TextBox x:Name="OgrenciKullaniciAdiBox"
+                     Watermark="Kullanıcı adınızı girin"
+                     Padding="10,8"/>
+
+            <TextBlock Text="Şifre" FontWeight="SemiBold" Foreground="#374151"/>
+            <TextBox x:Name="OgrenciSifreBox"
+                     PasswordChar="•"
+                     Watermark="Şifrenizi girin"
+                     Padding="10,8"/>
+
+            <Button x:Name="OgrenciGirisBtn"
+                    Content="Giriş Yap"
+                    Click="OgrenciGirisBtn_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Background="#2563EB"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    Padding="10"
+                    CornerRadius="8"
+                    Margin="0,8,0,0"/>
+
+            <Button x:Name="KayitOlEkraniniAcBtn"
+                    Content="Kayıt Ol"
+                    Click="KayitOlEkraniniAcBtn_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Background="#EFF6FF"
+                    Foreground="#1D4ED8"
+                    BorderBrush="#BFDBFE"
+                    BorderThickness="1"
+                    FontWeight="SemiBold"
+                    Padding="10"
+                    CornerRadius="8"/>
+          </StackPanel>
+
+          <!-- 2) ÖĞRENCİ KAYIT OL PANELİ -->
+          <ScrollViewer x:Name="OgrenciKayitPanel" IsVisible="False" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+              <TextBlock Text="Yeni Öğrenci Kaydı"
+                         FontSize="20" FontWeight="Bold" Foreground="#1D4ED8"/>
+              <TextBlock Text="TC Kimlik Numaranız aynı zamanda Öğrenci Numaranız olacaktır."
+                         FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+
+              <TextBlock Text="TC Kimlik No (Öğrenci No)" FontWeight="SemiBold" Foreground="#374151" Margin="0,4,0,0"/>
+              <TextBox x:Name="KayitTcBox"
+                       Watermark="11 haneli TC Kimlik No"
+                       MaxLength="11"
+                       Padding="8,6"/>
+
+              <TextBlock Text="Ad Soyad" FontWeight="SemiBold" Foreground="#374151"/>
+              <TextBox x:Name="KayitAdSoyadBox"
+                       Watermark="Adınız ve soyadınız"
+                       Padding="8,6"/>
+
+              <TextBlock Text="Kullanıcı Adı" FontWeight="SemiBold" Foreground="#374151"/>
+              <TextBox x:Name="KayitKullaniciAdiBox"
+                       Watermark="Kullanıcı adı belirleyin"
+                       Padding="8,6"/>
+
+              <TextBlock Text="Şifre" FontWeight="SemiBold" Foreground="#374151"/>
+              <TextBox x:Name="KayitSifreBox"
+                       PasswordChar="•"
+                       Watermark="Şifre belirleyin"
+                       Padding="8,6"/>
+
+              <TextBlock Text="Şifre Tekrar" FontWeight="SemiBold" Foreground="#374151"/>
+              <TextBox x:Name="KayitSifreTekrarBox"
+                       PasswordChar="•"
+                       Watermark="Şifreyi tekrar girin"
+                       Padding="8,6"/>
+
+              <Button x:Name="KayitOlTamamlaBtn"
+                      Content="Kayıt Ol"
+                      Click="KayitOlTamamlaBtn_Click"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Background="#16A34A"
+                      Foreground="White"
+                      FontWeight="SemiBold"
+                      Padding="9"
+                      CornerRadius="8"
+                      Margin="0,6,0,0"/>
+
+              <Button x:Name="GiriseDonBtn"
+                      Content="Giriş Sayfasına Geri Dön"
+                      Click="GiriseDonBtn_Click"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Background="#F3F4F6"
+                      Foreground="#374151"
+                      BorderBrush="#D1D5DB"
+                      BorderThickness="1"
+                      FontWeight="SemiBold"
+                      Padding="9"
+                      CornerRadius="8"/>
+            </StackPanel>
+          </ScrollViewer>
+
+        </Panel>
+      </Border>
+
+      <!-- SAĞ TARAF: DANIŞMAN GİRİŞİ -->
+       
+      <Border Grid.Column="2"
+              Background="White"
+              CornerRadius="12"
+              Padding="24"
+              BorderBrush="#E5E7EB"
+              BorderThickness="1">
+        <StackPanel Spacing="12" VerticalAlignment="Center">
+          <TextBlock Text="Danışman Girişi"
+                     FontSize="20" FontWeight="Bold" Foreground="#047857"/>
+          <TextBlock Text="Öğrenci ders taleplerini onaylayın/reddedin ve kontenjan yönetin."
+                     FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+
+          <TextBlock Text="Kullanıcı Adı" FontWeight="SemiBold" Foreground="#374151" Margin="0,6,0,0"/>
+          <TextBox x:Name="DanismanKullaniciAdiBox"
+                   Watermark="Kullanıcı adınızı girin"
+                   Padding="10,8"/>
+
+          <TextBlock Text="Şifre" FontWeight="SemiBold" Foreground="#374151"/>
+          <TextBox x:Name="DanismanSifreBox"
+                   PasswordChar="•"
+                   Watermark="Şifrenizi girin"
+                   Padding="10,8"/>
+
+          <Button x:Name="DanismanGirisBtn"
+                  Content="Giriş Yap"
+                  Click="DanismanGirisBtn_Click"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Background="#059669"
+                  Foreground="White"
+                  FontWeight="SemiBold"
+                  Padding="10"
+                  CornerRadius="8"
+                  Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+
+    </Grid>
+
+  </Grid>
+</Window>
